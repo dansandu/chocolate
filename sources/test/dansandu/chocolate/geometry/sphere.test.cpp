@@ -5,7 +5,6 @@
 #include "dansandu/canvas/image.hpp"
 #include "dansandu/chocolate/raster/drawing.hpp"
 #include "dansandu/chocolate/transformation.hpp"
-#include "dansandu/math/common.hpp"
 #include "dansandu/radiance/radiance.hpp"
 
 using dansandu::ballotin::file_system::readBinaryFile;
@@ -16,7 +15,6 @@ using dansandu::canvas::image::Image;
 using dansandu::chocolate::transposed;
 using dansandu::chocolate::geometry::sphere::generateSphere;
 using dansandu::chocolate::raster::drawing::drawWireframe;
-using dansandu::math::pi;
 
 using namespace dansandu::chocolate::transformation;
 
@@ -31,7 +29,7 @@ TEST_CASE("sphere")
 
     for (auto i = 0; i < frameCount; ++i)
     {
-        const auto radians = i * 0.125 * pi<double> / (frameCount - 1);
+        const auto radians = i * 0.39 / (frameCount - 1);
         const auto transformation =
             transposed(perspective(1.0, 2000.0, 1.92, 1.0) * translate(0.0, 0.0, -200.0) * rotateByY(radians));
 
