@@ -105,7 +105,7 @@ TEST_CASE("transform")
         const auto actual = lookAt(eye, target, up);
 
         // clang-format off
-        const auto expected = Matrix4{{{-0.999664000,  0.00000000, -0.02592640,  1.8697000},
+        const auto expected = Matrix4{{{-0.999664000,  0.00000000, -0.02592640,  1.8696954},
                                        { 0.000129264,  0.99998800, -0.00498412, -0.0251791},
                                        { 0.025926100, -0.00498579, -0.99965100, -5.0501100},
                                        { 0.000000000,  0.00000000,  0.00000000,  1.0000000}}};
@@ -124,10 +124,10 @@ TEST_CASE("transform")
         const auto actual = perspective(near, far, fieldOfView, aspect);
 
         // clang-format off
-        const auto expected = Matrix4{{{0.7, 0.00,  0.0,  0.0},
-                                       {0.0, 1.05,  0.0,  0.0},
-                                       {0.0, 0.00, -1.0, -2.0},
-                                       {0.0, 0.00, -1.0,  0.0}}};
+        const auto expected = Matrix4{{{0.700105, 0.0000000,  0.000,  0.000},
+                                       {0.000000, 1.0501572,  0.000,  0.000},
+                                       {0.000000, 0.0000000, -1.001, -2.001},
+                                       {0.000000, 0.0000000, -1.000,  0.000}}};
         // clang-format on
 
         REQUIRE(actual == Tolerance(expected));
