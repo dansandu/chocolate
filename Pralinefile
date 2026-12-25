@@ -15,3 +15,7 @@ dependencies:
   artifact: radiance
   version: 1.0.0.SNAPSHOT
   scope: test
+- organization: dansandu
+  artifact: service_runner
+  version: 1.0.0.SNAPSHOT
+  scope: test
