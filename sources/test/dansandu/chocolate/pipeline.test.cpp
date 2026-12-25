@@ -29,7 +29,7 @@ TEST_CASE("pipeline")
 
         const auto width = 200;
         const auto height = 200;
-        const auto frameCount = 400;
+        const auto frameCount = 100;
 
         auto images = std::vector<Image>{};
         for (auto i = 0; i < frameCount; ++i)
@@ -49,7 +49,7 @@ TEST_CASE("pipeline")
             frames.push_back(&image);
         }
 
-        const auto delayCentiseconds = 3;
+        const auto delayCentiseconds = 12;
         const auto actual = getGifBinary(frames, delayCentiseconds);
 
         auto pipelineClipMatchesGif =

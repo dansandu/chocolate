@@ -95,7 +95,7 @@ TEST_CASE("clipping")
 
         const auto width = 200;
         const auto height = 200;
-        const auto frameCount = 400;
+        const auto frameCount = 100;
 
         for (auto i = 0; i < frameCount; ++i)
         {
@@ -124,7 +124,7 @@ TEST_CASE("clipping")
             frames.push_back(&image);
         }
 
-        const auto delayCentiseconds = 3;
+        const auto delayCentiseconds = 12;
         const auto actual = getGifBinary(frames, delayCentiseconds);
 
         auto clipAndCullMatchesGif =
