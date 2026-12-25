@@ -52,17 +52,24 @@ TEST_CASE("drawing")
     {
         auto images = std::vector<Image>{};
 
-        const auto [vertices, triangles] = generateSphere(150.0, 18, 18);
+        const auto meshResolution = 10;
+
+        const auto [vertices, triangles] = generateSphere(150.0, meshResolution, meshResolution);
 
         const auto width = 200;
         const auto height = 200;
-        const auto frameCount = 100;
+        // The rotation must not place a meridian exactly on the horizontal center of the image. The viewport maps the
+        // center to 99.5, so rounding it to a pixel would depend on the platform's math library. With a mesh resolution
+        // of 10 and a speed of 2, this happens only if the frame count is divisible by four.
+        const auto frameCount = 99;
+        const auto symmetryRadians = 2.0 * pi<double> / meshResolution;
+        const auto speed = 2.0;
 
         const auto diffuseDirection = normalized(Vector3{{1.0, -1.0, -1.0}});
 
         for (auto i = 0; i < frameCount; ++i)
         {
-            const auto rotation = i * 0.22 * pi<double> / (frameCount - 1);
+            const auto rotation = speed * symmetryRadians * i / frameCount;
             const auto transform = transposed(translate(0.0, 0.0, -250.0) * rotateByY(rotation));
 
             auto mesh = std::make_tuple(vertices * transform, triangles, Normals{});
